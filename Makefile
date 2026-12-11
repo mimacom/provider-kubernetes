@@ -31,7 +31,7 @@ GO_STATIC_PACKAGES = $(GO_PROJECT)/cmd/provider
 GO_LDFLAGS += -X $(GO_PROJECT)/internal/version.Version=$(VERSION)
 GO_SUBDIRS += cmd internal apis pkg
 GO111MODULE = on
-GOLANGCILINT_VERSION = 2.15.0
+GOLANGCILINT_VERSION = 2.16.0
 -include build/makelib/golang.mk
 
 # ====================================================================================
@@ -91,7 +91,7 @@ CROSSPLANE_NAMESPACE = crossplane-system
 -include build/makelib/local.xpkg.mk
 -include build/makelib/controlplane.mk
 
-UPTEST_EXAMPLE_LIST ?= "examples/namespaced/object/object.yaml,examples/namespaced/object/object-watching.yaml,examples/namespaced/object/object-ssa-owner.yaml,examples/namespaced/object/object-csa-migration.yaml,examples/namespaced/object/object-wrapped-provider-config.yaml,examples/namespaced/object/object-readiness-cel-optional.yaml,examples/namespaced/object/object-sanitize-secrets.yaml,examples/namespaced/collection/collection.yaml"
+UPTEST_EXAMPLE_LIST ?= "examples/namespaced/object/object.yaml,examples/namespaced/object/object-watching.yaml,examples/namespaced/object/object-ssa-owner.yaml,examples/namespaced/object/object-csa-migration.yaml,examples/namespaced/object/object-wrapped-provider-config.yaml,examples/namespaced/object/object-readiness-cel-optional.yaml,examples/namespaced/object/object-sanitize-secrets.yaml,examples/namespaced/object/object-observe-missing-target.yaml,examples/namespaced/collection/collection.yaml"
 uptest: $(UPTEST) $(KUBECTL) $(CHAINSAW) $(CROSSPLANE_CLI)
 	@$(INFO) running automated tests
 	@KUBECTL=$(KUBECTL) CHAINSAW=$(CHAINSAW) CROSSPLANE_CLI=$(CROSSPLANE_CLI) CROSSPLANE_NAMESPACE=$(CROSSPLANE_NAMESPACE) $(UPTEST) e2e "$(UPTEST_EXAMPLE_LIST)" --setup-script=cluster/test/setup.sh || $(FAIL)
